@@ -60,10 +60,15 @@ export default async function IdeasPage({ params }: PageProps) {
 
   const content = getRoomStyleContent(room, style);
 
-  // Related styles (same room, different styles)
-  const relatedStyles = STYLES.filter((s) => s.slug !== style.slug).slice(0, 4);
-  // Related rooms (same style, different rooms)
-  const relatedRooms = ROOMS.filter((r) => r.slug !== room.slug).slice(0, 4);
+  // Related styles & rooms (circular rotation for balanced internal link equity)
+  const styleIdx = Math.max(0, STYLES.findIndex((s) => s.slug === style.slug));
+  const roomIdx = Math.max(0, ROOMS.findIndex((r) => r.slug === room.slug));
+  const relatedStyles = [1, 2, 3, 4]
+    .map((offset) => STYLES[(styleIdx + offset) % STYLES.length])
+    .filter((s) => s.slug !== style.slug);
+  const relatedRooms = [1, 2, 3, 4]
+    .map((offset) => ROOMS[(roomIdx + offset) % ROOMS.length])
+    .filter((r) => r.slug !== room.slug);
 
   // JSON-LD Schema
   const jsonLd = {
@@ -86,7 +91,7 @@ export default async function IdeasPage({ params }: PageProps) {
       },
     },
     datePublished: "2026-01-01",
-    dateModified: new Date().toISOString().split("T")[0],
+    dateModified: "2026-11-18",
     mainEntityOfPage: `https://aihomedecorator.com/ideas/${roomSlug}/${styleSlug}`,
   };
 
@@ -103,6 +108,21 @@ export default async function IdeasPage({ params }: PageProps) {
     })),
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://aihomedecorator.com" },
+      { "@type": "ListItem", position: 2, name: "Room Ideas", item: "https://aihomedecorator.com/ideas" },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: `${style.name} ${room.name}`,
+        item: `https://aihomedecorator.com/ideas/${roomSlug}/${styleSlug}`,
+      },
+    ],
+  };
+
   return (
     <>
       <script
@@ -112,6 +132,10 @@ export default async function IdeasPage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <main className="min-h-screen bg-[#FFFBF7]">

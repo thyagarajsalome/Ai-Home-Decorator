@@ -44,11 +44,24 @@ export default function ToolsPage() {
       "Interactive lighting lumen/recessed can spacing calculator and interior paint gallon & cost estimator for US homeowners.",
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://aihomedecorator.com" },
+      { "@type": "ListItem", position: 2, name: "US Home Calculators", item: "https://aihomedecorator.com/tools" },
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-[#FFFBF7] text-[#382A22] py-10 px-4 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <div className="max-w-6xl mx-auto space-y-10">

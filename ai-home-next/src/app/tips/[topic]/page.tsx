@@ -62,12 +62,17 @@ export default async function TipArticlePage({
   const tip = ALL_TIPS.find((t) => t.slug === topicSlug);
   if (!tip) notFound();
 
-  const todayISO = new Date().toISOString().split("T")[0];
+  const contentModifiedISO = "2026-11-26";
+  const absoluteHeroImage = tip.heroImage.startsWith("http")
+    ? tip.heroImage
+    : `https://aihomedecorator.com${tip.heroImage}`;
 
-  /* ---- Related tips (same category, exclude current, max 3) ---- */
-  const relatedTips = ALL_TIPS.filter(
-    (t) => t.category === tip.category && t.slug !== tip.slug
-  ).slice(0, 3);
+  /* ---- Related tips (circular rotation so all 30 tips get equal links) ---- */
+  const sameCategory = ALL_TIPS.filter((t) => t.category === tip.category);
+  const currentCatIdx = Math.max(0, sameCategory.findIndex((t) => t.slug === tip.slug));
+  const relatedTips = [1, 2, 3]
+    .map((offset) => sameCategory[(currentCatIdx + offset) % sameCategory.length])
+    .filter((t) => t && t.slug !== tip.slug);
 
   /* ---- Related rooms & styles ---- */
   const relatedRooms = (tip.relatedRoomSlugs ?? [])
@@ -87,7 +92,7 @@ export default async function TipArticlePage({
     "@type": "Article",
     headline: tip.title,
     description: tip.metaDescription,
-    image: tip.heroImage,
+    image: absoluteHeroImage,
     author: {
       "@type": "Organization",
       name: "AI Home Decorator",
@@ -103,7 +108,7 @@ export default async function TipArticlePage({
       },
     },
     datePublished: "2026-11-15",
-    dateModified: todayISO,
+    dateModified: contentModifiedISO,
     mainEntityOfPage: `https://aihomedecorator.com/tips/${topicSlug}`,
   };
 
@@ -161,10 +166,14 @@ export default async function TipArticlePage({
   ].join(" ").split(/\s+/).length;
   const readingTime = Math.max(5, Math.ceil(wordCount / 200));
 
-  /* ---- Cross-category related tips (max 2) ---- */
-  const crossCategoryTips = ALL_TIPS.filter(
-    (t) => t.category !== tip.category
-  ).slice(0, 2);
+  /* ---- Cross-category related tips (rotated evenly across articles) ---- */
+  const otherCategory = ALL_TIPS.filter((t) => t.category !== tip.category);
+  const crossCategoryTips = otherCategory.length >= 2
+    ? [
+        otherCategory[currentCatIdx % otherCategory.length],
+        otherCategory[(currentCatIdx + 4) % otherCategory.length],
+      ].filter((t, i, arr) => arr.findIndex((x) => x.slug === t.slug) === i)
+    : otherCategory.slice(0, 2);
 
   return (
     <main className="min-h-screen bg-[#FFFBF7]">

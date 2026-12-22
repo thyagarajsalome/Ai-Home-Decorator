@@ -10,11 +10,57 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://aihomedecorator.com/guide",
   },
+  openGraph: {
+    title: "Interior Design Style Guides: 15 Aesthetics Explained | AI Home Decorator",
+    description:
+      "Master Japandi, Scandinavian, Modern Farmhouse, Mid-Century Modern, Coastal, and 10 more aesthetics with color palettes and decorating rules.",
+    url: "https://aihomedecorator.com/guide",
+    siteName: "AI Home Decorator",
+    images: [{ url: "/images/showcase/living-room.jpg", width: 1200, height: 630, alt: "Interior Design Style Guides" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "15 Interior Design Style Guides | AI Home Decorator",
+    description: "Explore signature palettes, materials, and furniture rules for every major design style.",
+    images: ["/images/showcase/living-room.jpg"],
+  },
 };
 
 export default function GuideIndexPage() {
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: "Interior Design Style Guides",
+        url: "https://aihomedecorator.com/guide",
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: STYLES.map((s, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: `${s.name} Interior Design Style Guide`,
+            url: `https://aihomedecorator.com/guide/${s.slug}`,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://aihomedecorator.com" },
+          { "@type": "ListItem", position: 2, name: "Style Guides", item: "https://aihomedecorator.com/guide" },
+        ],
+      },
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-[#FFFBF7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
       {/* ── Breadcrumbs ── */}
       <nav className="max-w-6xl mx-auto px-4 pt-6 pb-2 text-sm text-[#7A5C3A]">
         <Link href="/" className="hover:text-[#E87A1E]">

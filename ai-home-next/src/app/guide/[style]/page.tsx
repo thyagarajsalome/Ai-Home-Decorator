@@ -50,8 +50,11 @@ export default async function StyleGuidePage({ params }: PageProps) {
 
   if (!style) notFound();
 
-  // Related styles
-  const otherStyles = STYLES.filter((s) => s.slug !== style.slug).slice(0, 3);
+  // Related styles (circular rotation for equal internal link equity)
+  const styleIdx = Math.max(0, STYLES.findIndex((s) => s.slug === style.slug));
+  const otherStyles = [1, 2, 3]
+    .map((offset) => STYLES[(styleIdx + offset) % STYLES.length])
+    .filter((s) => s.slug !== style.slug);
 
   // Article JSON-LD
   const articleJsonLd = {
@@ -74,8 +77,18 @@ export default async function StyleGuidePage({ params }: PageProps) {
       },
     },
     datePublished: "2026-01-01",
-    dateModified: new Date().toISOString().split("T")[0],
+    dateModified: "2026-11-18",
     mainEntityOfPage: `https://aihomedecorator.com/guide/${styleSlug}`,
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://aihomedecorator.com" },
+      { "@type": "ListItem", position: 2, name: "Style Guides", item: "https://aihomedecorator.com/guide" },
+      { "@type": "ListItem", position: 3, name: `${style.name} Guide`, item: `https://aihomedecorator.com/guide/${styleSlug}` },
+    ],
   };
 
   const faqJsonLd = {
@@ -119,6 +132,10 @@ export default async function StyleGuidePage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       <main className="min-h-screen bg-[#FFFBF7]">
         {/* ── Breadcrumbs ── */}
@@ -127,8 +144,8 @@ export default async function StyleGuidePage({ params }: PageProps) {
             Home
           </Link>
           <span className="mx-2">›</span>
-          <Link href="/ideas" className="hover:text-[#E87A1E]">
-            Ideas
+          <Link href="/guide" className="hover:text-[#E87A1E]">
+            Style Guides
           </Link>
           <span className="mx-2">›</span>
           <span className="font-medium text-[#4A2508]">{style.name} Guide</span>
@@ -330,6 +347,12 @@ export default async function StyleGuidePage({ params }: PageProps) {
                 className="inline-block border-2 border-amber-100/30 hover:bg-amber-100/10 text-amber-100 font-bold px-8 py-3.5 rounded-xl transition-colors text-sm"
               >
                 Design Resources →
+              </Link>
+              <Link
+                href="/tools"
+                className="inline-block border-2 border-amber-100/30 hover:bg-amber-100/10 text-amber-100 font-bold px-8 py-3.5 rounded-xl transition-colors text-sm"
+              >
+                Room Calculators →
               </Link>
             </div>
           </section>

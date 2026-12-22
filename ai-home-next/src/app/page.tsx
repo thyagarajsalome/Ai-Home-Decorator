@@ -1,9 +1,19 @@
+import type { Metadata } from "next";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import InteractiveBeforeAfter from "@/components/InteractiveBeforeAfter";
 import LeadCaptureSection from "@/components/LeadCaptureSection";
 import { ELEMENT_CATEGORIES } from "@/constants";
+
+export const metadata: Metadata = {
+  title: "AI Home Decorator — Interior Design Guides, Room Ideas & Free Calculators",
+  description:
+    "Plan your remodel with free US lighting and paint calculators, 30+ expert home improvement tips, 120 room style ideas, and 50 local US city design guides.",
+  alternates: {
+    canonical: "https://aihomedecorator.com",
+  },
+};
 
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.aihomedecorator.twa";
@@ -136,6 +146,16 @@ export default function Home() {
             "applicableCountry": "US",
             "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
           },
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://aihomedecorator.com/#website",
+        "name": "AI Home Decorator",
+        "url": "https://aihomedecorator.com",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://aihomedecorator.com/#organization",
         },
       },
       {
@@ -404,6 +424,13 @@ export default function Home() {
               className="btn-brand-secondary px-6 py-3.5 text-xs sm:text-sm font-bold shadow-xs inline-flex items-center gap-2"
             >
               <span>Shop Design Guides</span>
+              <span>&rarr;</span>
+            </Link>
+            <Link
+              href="/tools"
+              className="btn-brand-secondary px-6 py-3.5 text-xs sm:text-sm font-bold shadow-xs inline-flex items-center gap-2"
+            >
+              <span>Free Room Calculators</span>
               <span>&rarr;</span>
             </Link>
           </div>

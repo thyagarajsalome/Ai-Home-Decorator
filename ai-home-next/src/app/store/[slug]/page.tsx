@@ -56,11 +56,25 @@ export default async function ProductDetailPage({ params }: PageProps) {
   // Combined Product + Book JSON-LD schema for Google Rich Results & Merchant Center
   const productJsonLd = buildProductJsonLd(product);
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://aihomedecorator.com" },
+      { "@type": "ListItem", position: 2, name: "Design Store", item: "https://aihomedecorator.com/store" },
+      { "@type": "ListItem", position: 3, name: product.title, item: `https://aihomedecorator.com/store/${product.slug}` },
+    ],
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <main className="min-h-screen bg-[#FFFBF7] pb-20">

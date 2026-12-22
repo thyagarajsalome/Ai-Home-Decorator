@@ -6,15 +6,52 @@ import { ROOMS, STYLES } from "@/lib/seoData";
 export const metadata: Metadata = {
   title: "Interior Design Ideas & Inspiration by Room & Style | AI Home Decorator",
   description:
-    "Explore hundreds of curated interior design ideas organized by room and design style. Discover color palettes, furniture layouts, and AI-powered makeover ideas.",
+    "Explore 120 curated interior design ideas organized by room and design style. Discover color palettes, furniture layouts, and practical styling guides for American homes.",
   alternates: {
     canonical: "https://aihomedecorator.com/ideas",
+  },
+  openGraph: {
+    title: "120 Room & Style Interior Design Ideas | AI Home Decorator",
+    description:
+      "Browse interior design combinations across living rooms, kitchens, bedrooms, bathrooms, and patios with curated palettes and tips.",
+    url: "https://aihomedecorator.com/ideas",
+    siteName: "AI Home Decorator",
+    images: [{ url: "/images/showcase/kitchen.jpg", width: 1200, height: 630, alt: "Room and Style Interior Design Ideas" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "120 Room & Style Interior Design Ideas | AI Home Decorator",
+    description: "Browse curated palettes, materials, and room layouts by room and style.",
+    images: ["/images/showcase/kitchen.jpg"],
   },
 };
 
 export default function IdeasHubPage() {
+  const ideasJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: "Interior Design Ideas by Room & Style",
+        url: "https://aihomedecorator.com/ideas",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://aihomedecorator.com" },
+          { "@type": "ListItem", position: 2, name: "Room Ideas", item: "https://aihomedecorator.com/ideas" },
+        ],
+      },
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-[#FFFBF7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ideasJsonLd) }}
+      />
       {/* ── Breadcrumb ── */}
       <nav className="max-w-6xl mx-auto px-4 pt-6 pb-2 text-sm text-[#7A5C3A]">
         <Link href="/" className="hover:text-[#E87A1E]">
