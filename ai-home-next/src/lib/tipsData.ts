@@ -3460,5 +3460,431 @@ export const ALL_TIPS: TipArticle[] = [
       "industrial",
       "modern-farmhouse"
     ]
+  },
+  {
+    "slug": "agreeable-gray-vs-revere-pewter",
+    "title": "Sherwin-Williams Agreeable Gray vs. Benjamin Moore Revere Pewter (2026)",
+    "metaTitle": "Agreeable Gray vs Revere Pewter: Undertones, LRV & Best Rooms (2026)",
+    "metaDescription": "Compare SW 7029 Agreeable Gray and BM HC-172 Revere Pewter side by side. See exact LRV values, green vs. taupe undertones, lighting tests, and ideal trim whites.",
+    "category": "painting",
+    "relatedProductSlug": "home-painting-guide-usa",
+    "relatedProductTitle": "The Home Painting Guide (USA Edition)",
+    "heroImage": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
+    "introduction": "Sherwin-Williams Agreeable Gray (SW 7029) and Benjamin Moore Revere Pewter (HC-172) are the two most-specified greige paint colors in American homes. While both bridge warm beige and cool gray effortlessly, they behave very differently once painted across four walls. Agreeable Gray reads cleaner and slightly lighter with a soft taupe-beige base, whereas Revere Pewter carries more green-gray earthiness and sits slightly darker. Picking the right one depends heavily on your room's natural light compass exposure and fixed finishes like oak flooring or granite countertops.",
+    "tips": [
+      {
+        "heading": "Compare Exact LRV Values Before Committing",
+        "body": "Agreeable Gray has a Light Reflectance Value (LRV) of 60, reflecting slightly more daylight than Revere Pewter's LRV of 55. In hallways, basements, or north-facing living rooms with limited sun, that 5-point LRV difference prevents rooms from feeling muddy or heavy.",
+        "proTip": "Under 2700K warm LED bulbs, Agreeable Gray leans creamy greige while Revere Pewter looks noticeably taupe-olive."
+      },
+      {
+        "heading": "Watch For Revere Pewter's Subtle Green Undertone",
+        "body": "In south-facing rooms or next to red-oak hardwood floors and warm Tuscan granite, Revere Pewter can pull distinctly green-gray. Compare large 12x12 inch peel-and-stick swatches directly against your countertops and baseboards rather than holding tiny paper chips.",
+        "proTip": "Tape sample boards vertically on at least two opposite walls—never judge a greige lying flat on a countertop."
+      },
+      {
+        "heading": "Pair With Crisp But Never Stark Trim Whites",
+        "body": "Ultra-bright cool whites (like Chantilly Lace) can make greiges look dingy by contrast. Pair Agreeable Gray with SW Pure White (SW 7005) or SW Extra White, and pair Revere Pewter with BM Simply White (OC-117) or White Dove (OC-17) for a soft architectural transition.",
+        "proTip": "Paint trim in semi-gloss and walls in eggshell or matte so light catches the molding cleanly."
+      },
+      {
+        "heading": "Use 3000K High-CRI LEDs to Keep Undertones True",
+        "body": "Cheap low-CRI bulbs cast a sickly yellow or green tint over both Agreeable Gray and Revere Pewter. Upgrading room fixtures to 3000K, 90+ CRI dimmable LEDs stabilizes neutral paint colors from morning through night.",
+        "proTip": "Check paint samples at 10 AM, 3 PM, and 8 PM under your actual lamps before ordering 5-gallon buckets."
+      },
+      {
+        "heading": "Choose Agreeable Gray for Resale & Revere Pewter for Depth",
+        "body": "Builders and real estate stagers favor Agreeable Gray for open-concept flips because it harmonizes with both gray LVP and honey oak. Designers often choose Revere Pewter in sunlit dining rooms, studies, and Craftsman homes where deeper earthy warmth shines.",
+        "proTip": "Always buy the actual brand's formula—color-matching SW into BM (or vice versa) shifts greige undertones slightly."
+      }
+    ],
+    "specifications": [
+      { "label": "Agreeable Gray (SW 7029) LRV", "value": "60", "note": "Slightly lighter, warm taupe-beige base" },
+      { "label": "Revere Pewter (HC-172) LRV", "value": "55", "note": "Slightly deeper, soft green-gray undertone" },
+      { "label": "Best Agreeable Gray Trim", "value": "SW Pure White (7005)", "note": "Soft clean neutral white (LRV 84)" },
+      { "label": "Best Revere Pewter Trim", "value": "BM White Dove (OC-17)", "note": "Warm balanced white (LRV 83)" },
+      { "label": "Recommended Bulb Pairing", "value": "3000K / 90+ CRI", "note": "Prevents muddy or greenish casts at night" }
+    ],
+    "costEstimates": [
+      { "item": "Peel-and-Stick Large Sample Swatches (2 Colors)", "low": "$12", "high": "$18" },
+      { "item": "SW Emerald / BM Regal Select Paint (per gallon)", "low": "$65", "high": "$88" },
+      { "item": "DIY Living Room Refresh (14x16 ft, 2 coats)", "low": "$175", "high": "$260" },
+      { "item": "Professional Interior Painter (14x16 ft room)", "low": "$600", "high": "$1,150" }
+    ],
+    "faqs": [
+      {
+        "question": "Is Agreeable Gray warmer than Revere Pewter?",
+        "answer": "They are close in warmth, but Agreeable Gray has a cleaner beige-taupe base while Revere Pewter can pull slightly more green-gray depending on sunlight and adjacent flooring."
+      },
+      {
+        "question": "Which looks better in a north-facing room?",
+        "answer": "Agreeable Gray (LRV 60) typically performs better in cooler north-facing rooms because its higher reflectance keeps walls from looking flat or drab compared to Revere Pewter (LRV 55)."
+      },
+      {
+        "question": "Can I use Agreeable Gray on kitchen cabinets?",
+        "answer": "Yes—use a urethane trim enamel (such as SW Emerald Urethane) in satin or semi-gloss. Keep in mind it reads slightly darker on vertical cabinetry shadows than on open walls."
+      },
+      {
+        "question": "Do I need a primer before switching to greige?",
+        "answer": "If painting over dark reds, deep blues, or glossy builder trim, apply one coat of tinted stain-blocking primer so the true greige undertone reads accurately in two finish coats."
+      }
+    ],
+    "relatedRoomSlugs": ["living-room", "kitchen", "bedroom"],
+    "relatedStyleSlugs": ["transitional", "modern-farmhouse", "contemporary"]
+  },
+  {
+    "slug": "alabaster-vs-pure-white",
+    "title": "Sherwin-Williams Alabaster vs. Pure White: Complete Comparison (2026)",
+    "metaTitle": "SW Alabaster vs Pure White: Which Warm White Wins? (2026 Guide)",
+    "metaDescription": "Choose between SW 7008 Alabaster and SW 7005 Pure White with confidence. Compare LRV, creamy vs crisp undertones, walls vs trim pairings, and cabinet results.",
+    "category": "painting",
+    "relatedProductSlug": "home-painting-guide-usa",
+    "relatedProductTitle": "The Home Painting Guide (USA Edition)",
+    "heroImage": "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=80",
+    "introduction": "Picking the wrong white paint is one of the most expensive regrets in home renovation. Sherwin-Williams Alabaster (SW 7008) and Pure White (SW 7005) are both industry favorites, yet they sit on opposite ends of the warm-white spectrum. Alabaster (LRV 82) is soft, velvety, and creamy with gentle yellow-greige warmth; Pure White (LRV 84) is crisper, cleaner, and leans subtly bright with a whisper of neutral warmth that keeps it from feeling icy blue.",
+    "tips": [
+      {
+        "heading": "Use Alabaster for Cozy Walls & Farmhouse Exteriors",
+        "body": "Alabaster absorbs harsh afternoon glare in sunny south- or west-facing rooms, producing a serene, inviting creaminess that never turns blinding. It is the gold standard for modern farmhouse brick exteriors, vaulted living rooms, and serene bedrooms.",
+        "proTip": "Pair Alabaster walls with Alabaster trim in a higher sheen (eggshell walls + semi-gloss trim) for an effortless monochrome luxury look."
+      },
+      {
+        "heading": "Use Pure White for Trim, Ceilings & Crisp Kitchen Cabinets",
+        "body": "Pure White gives just enough warmth to avoid clinical hospital harshness while still reading unmistakably crisp beside quartz countertops, marble tile, and gray or oak cabinetry. Most US designers use Pure White as their universal trim and interior door color.",
+        "proTip": "Never pair bright cool Extra White trim next to Alabaster walls—Alabaster will suddenly look noticeably yellow by comparison."
+      },
+      {
+        "heading": "Test Against Warm Stone & Red-Oak Flooring",
+        "body": "Because Alabaster carries soft creamy warmth, it complements honey oak, brass hardware, and warm travertine beautifully. Pure White shines beside cool gray veining, matte black fixtures, and crisp stainless appliances.",
+        "proTip": "Hold white paint samples directly behind your countertop sample or tile backsplash under the room's actual ceiling lights."
+      },
+      {
+        "heading": "Check How Kelvin Bulbs Transform White Walls",
+        "body": "Under 2700K incandescent or warm LEDs, Alabaster looks like warm vanilla buttercream. Switching to 3000K high-CRI LEDs brings both Alabaster and Pure White back to a clean designer balance without harsh blue daylight cast.",
+        "proTip": "Avoid mixing 2700K lamps and 4000K recessed cans in the same white room—your walls will look two different colors."
+      },
+      {
+        "heading": "Mind Paint Sheen & Coverage on Dark Surfaces",
+        "body": "Whites require strong titanium dioxide hide to prevent blotchiness. Always use a tinted bonding primer if painting over tan walls or stained oak cabinets, and choose matte/eggshell on walls to hide drywall tape seams.",
+        "proTip": "Budget for at least 2 full finish coats plus primer when transitioning from mid-tone or dark colors to either white."
+      }
+    ],
+    "specifications": [
+      { "label": "SW Alabaster (7008) LRV", "value": "82", "note": "Soft, creamy warm white with low glare" },
+      { "label": "SW Pure White (7005) LRV", "value": "84", "note": "Brighter, cleaner neutral white" },
+      { "label": "Best Cabinet Choice", "value": "Pure White (Satin)", "note": "Avoids yellowing against marble/quartz" },
+      { "label": "Best Exterior Choice", "value": "Alabaster (Flat/Satin)", "note": "Full sun softens creamy undertones cleanly" },
+      { "label": "Ideal LED Temperature", "value": "3000K / 90+ CRI", "note": "Balances warmth without yellow cast" }
+    ],
+    "costEstimates": [
+      { "item": "SW Cashmere / Duration Interior White (per gal)", "low": "$58", "high": "$78" },
+      { "item": "SW Emerald Urethane Trim Enamel (per gal)", "low": "$82", "high": "$102" },
+      { "item": "Whole-Room Wall & Trim Repaint (12x14 ft)", "low": "$650", "high": "$1,250" },
+      { "item": "Pro Kitchen Cabinet Spray Package (White)", "low": "$2,800", "high": "$5,500" }
+    ],
+    "faqs": [
+      {
+        "question": "Does SW Alabaster look yellow?",
+        "answer": "In rooms filled with strong warm afternoon sun or paired with cool blue-white trim (like Extra White), Alabaster can show soft creamy yellow hints. Under neutral light or paired with Pure White/same-color trim, it reads as a balanced soft white."
+      },
+      {
+        "question": "Can I use Pure White trim with Alabaster walls?",
+        "answer": "Yes—it is a very popular pairing because the 2-point LRV difference provides gentle, clean contrast without making Alabaster look dingy or yellow."
+      },
+      {
+        "question": "Which white is better for north-facing rooms?",
+        "answer": "Pure White reflects slightly more light without turning dull gray, while Alabaster adds subtle cozy warmth to counteract cool blue north daylight."
+      },
+      {
+        "question": "How many coats of white paint do I need over beige walls?",
+        "answer": "Plan on 1 coat of high-hide primer followed by 2 thin finish coats of premium white paint for crisp, streak-free coverage."
+      }
+    ],
+    "relatedRoomSlugs": ["living-room", "kitchen", "bathroom"],
+    "relatedStyleSlugs": ["modern-farmhouse", "scandinavian", "minimalist"]
+  },
+  {
+    "slug": "lvp-vs-hardwood-flooring-guide",
+    "title": "LVP vs. Hardwood Flooring: Cost, Durability & US Resale ROI (2026)",
+    "metaTitle": "LVP vs Hardwood Flooring 2026: Cost Per Sq Ft, Pros, Cons & ROI",
+    "metaDescription": "Compare Luxury Vinyl Plank (LVP) vs engineered and solid hardwood flooring. See 2026 US cost per sq ft, wear layer specs, moisture resistance, and resale value.",
+    "category": "painting",
+    "relatedProductSlug": "home-painting-guide-usa",
+    "relatedProductTitle": "The Home Painting Guide (USA Edition)",
+    "heroImage": "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=1200&q=80",
+    "introduction": "Flooring is the single largest visual surface in your home and sets the tone for every wall color and light fixture above it. American homeowners face a classic choice between waterproof Luxury Vinyl Plank (LVP) and genuine solid or engineered white oak hardwood. Comparing true installed cost per square foot, subfloor prep, scratch resilience, and long-term home equity helps you pick the smartest floor for your climate, pets, and resale timeline.",
+    "tips": [
+      {
+        "heading": "Target a 20-Mil Wear Layer When Buying LVP",
+        "body": "Not all vinyl planks perform equally. Entry-level 6-mil to 12-mil LVP scratches quickly under dining chairs and dog claws. For busy family homes, insist on rigid-core SPC (Stone Polymer Composite) planks with at least a 20-mil urethane wear layer and 5mm+ total thickness.",
+        "proTip": "Look for attached IXPE acoustic underlayment pads to eliminate hollow 'clicky' footsteps."
+      },
+      {
+        "heading": "Choose Engineered Hardwood for Basements & Humid Climates",
+        "body": "Solid 3/4-inch hardwood expands and contracts dramatically in humid Gulf states or below-grade basements. Engineered hardwood bonds a real wood veneer over cross-ply Baltic birch, delivering authentic grain and refinishing potential with far better dimensional stability.",
+        "proTip": "Specify a 3mm to 4mm top wear layer if you want the option to sand and refinish engineered oak 1 to 2 times."
+      },
+      {
+        "heading": "Check Subfloor Flatness Tolerance Before Installation",
+        "body": "Floating click-lock LVP is unforgiving over wavy concrete or dipping plywood—industry specs require flatness within 3/16 inch over a 10-foot span. Skipping self-leveling compound leads to broken locking joints within months.",
+        "proTip": "Factor $1.00–$2.50/sq ft into your remodel budget for old carpet tear-out, baseboards, and floor leveling."
+      },
+      {
+        "heading": "Order 10% Extra Material (15% for Diagonal/Herringbone)",
+        "body": "Always buy 10% extra square footage for straight installations—and 15% for angled layouts or rooms with closets and islands. Save one unopened carton from the exact dye lot in a climate-controlled closet for future single-plank swaps.",
+        "proTip": "Use our free Flooring & Tile Calculator at /tools to convert room dimensions directly into carton counts."
+      },
+      {
+        "heading": "Balance Long-Term Resale ROI Against Daily Practicality",
+        "body": "According to US real estate appraisals, genuine white oak hardwood consistently commands the strongest resale ROI in mid-to-upper-tier neighborhoods. LVP wins decisively in rentals, mudrooms, coastal homes, basements, and homes with large dogs.",
+        "proTip": "Matte wire-brushed finishes hide dust, sunlight streaks, and pet scratches far better than high-gloss espresso planks."
+      }
+    ],
+    "specifications": [
+      { "label": "LVP Installed Cost (US Avg)", "value": "$4.50 – $9.50 / sq ft", "note": "Includes 20-mil SPC plank + standard install" },
+      { "label": "Engineered Oak Installed Cost", "value": "$9.00 – $15.00 / sq ft", "note": "Varies by plank width and wear layer" },
+      { "label": "Solid Hardwood Installed Cost", "value": "$10.50 – $18.00 / sq ft", "note": "Site-finished white oak lasts 50+ years" },
+      { "label": "Recommended Waste Factor", "value": "10% – 15%", "note": "10% straight lay; 15% diagonal/herringbone" },
+      { "label": "Waterproof Rating", "value": "LVP: 100% / Oak: Low", "note": "LVP handles spills, baths & basements" }
+    ],
+    "costEstimates": [
+      { "item": "Mid-Grade 20-Mil LVP Material (500 sq ft + 10%)", "low": "$1,650", "high": "$2,750" },
+      { "item": "Pro LVP Installation (500 sq ft)", "low": "$1,250", "high": "$2,400" },
+      { "item": "Engineered White Oak + Install (500 sq ft)", "low": "$4,500", "high": "$7,500" },
+      { "item": "Subfloor Leveling & Baseboard Shoe Molding", "low": "$450", "high": "$1,200" }
+    ],
+    "faqs": [
+      {
+        "question": "Does LVP increase home value as much as hardwood?",
+        "answer": "In starter homes, rentals, and basements, high-end matte LVP appeals strongly to buyers wanting low maintenance. In luxury or historic homes, solid or thick engineered hardwood yields noticeably higher appraisal ROI."
+      },
+      {
+        "question": "Can I install LVP directly over existing tile or wood?",
+        "answer": "Yes—if the existing floor is flat within 3/16 inch per 10 feet, structurally solid, and dry. Fill wide grout lines before laying rigid-core planks so seams never telegraph through."
+      },
+      {
+        "question": "What wall paint colors look best with natural white oak floors?",
+        "answer": "Warm off-whites (SW Alabaster, BM White Dove), soft greiges (SW Agreeable Gray), and muted sage or slate blues complement pale white oak without clashing with amber tones."
+      },
+      {
+        "question": "How long do LVP floors typically last?",
+        "answer": "A quality 20-mil rigid-core LVP floor typically lasts 15 to 25 years in residential use, whereas solid hardwood can last over 50 years through multiple sand-and-refinish cycles."
+      }
+    ],
+    "relatedRoomSlugs": ["living-room", "kitchen", "bedroom"],
+    "relatedStyleSlugs": ["scandinavian", "japandi", "modern-farmhouse"]
+  },
+  {
+    "slug": "kitchen-island-clearance-dimensions",
+    "title": "Kitchen Island Dimensions: Clearances, Overhang & Pendant Guide (2026)",
+    "metaTitle": "Kitchen Island Clearance & Dimensions Guide (NKBA US Standards 2026)",
+    "metaDescription": "Avoid cramped aisles and awkward stools. Follow official US NKBA kitchen island walkway widths, seating overhangs, stool spacing, and pendant height rules.",
+    "category": "lighting",
+    "relatedProductSlug": "home-lighting-design-guide-usa",
+    "relatedProductTitle": "The Home Lighting Design Guide (USA Edition)",
+    "heroImage": "https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1200&q=80",
+    "introduction": "A poorly sized kitchen island creates daily traffic jams around the dishwasher, refrigerator, and oven. Following official US National Kitchen & Bath Association (NKBA) clearance dimensions guarantees comfortable prep flow, proper knee room for barstools, and balanced pendant fixture alignment before countertops are fabricated or electrical boxes are cut.",
+    "tips": [
+      {
+        "heading": "Maintain 42 to 48 Inches of Aisle Clearance",
+        "body": "The NKBA minimum walkway width is 42 inches for a single-cook kitchen and 48 inches for two-cook kitchens. Measure from countertop overhang to countertop overhang (or appliance handle), never from cabinet box to cabinet box.",
+        "proTip": "Check that a fully open dishwasher door (typically 24–27 in.) still lets someone walk past behind it."
+      },
+      {
+        "heading": "Allow 12 to 15 Inches of Knee-Space Overhang",
+        "body": "For standard 36-inch-high counter seating, design a 12-inch minimum overhang (15 inches is ideal for tall adults). Any quartz or stone overhang exceeding 12 inches requires concealed steel support brackets anchored into the cabinet framing.",
+        "proTip": "Bar-height 42-inch counters need a 12-inch overhang, while counter-height 36-inch islands feel more open and versatile."
+      },
+      {
+        "heading": "Budget 24 Inches of Width Per Barstool",
+        "body": "Give each seated diner 24 inches of horizontal elbow room—so an 8-foot (96-inch) island comfortably seats four standard stools, or three wide swivel armchairs. Avoid cramming extra stools into narrow spans.",
+        "proTip": "Ensure at least 9 to 12 inches between seat height and the underside of the countertop (24–26 in. stools for 36 in. counters)."
+      },
+      {
+        "heading": "Hang Island Pendants 30 to 36 Inches Above the Counter",
+        "body": "Center pendant junction boxes directly over the countertop centerline before drywall closes. Hang fixtures 30 to 36 inches above the slab, spaced 24 to 30 inches apart, keeping 12 to 15 inches inward from the island ends.",
+        "proTip": "Use 3000K, 90+ CRI bulbs on an ELV dimmer switch so island pendants flatter food prep by day and glow warmly at dinner."
+      },
+      {
+        "heading": "Include NEC-Compliant Island Electrical Outlets",
+        "body": "Check local adoption of NEC 210.52(C)(2) rules for island receptacle locations before cutting cabinetry—most US jurisdictions require GFCI-protected countertop or pop-up outlets (no longer permitting knee-wall outlets below certain overhangs under NEC 2023 updates).",
+        "proTip": "Coordinate outlet boxes with stone fabricators and electricians before templating quartz or granite slabs."
+      }
+    ],
+    "specifications": [
+      { "label": "Single-Cook Work Aisle", "value": "42 in. minimum", "note": "Counter edge to opposite counter/appliance" },
+      { "label": "Two-Cook Work Aisle", "value": "48 in. recommended", "note": "Ideal for open family kitchens" },
+      { "label": "Counter-Height Overhang", "value": "12 – 15 in.", "note": "Steel brackets required past 12 in." },
+      { "label": "Seating Width Per Stool", "value": "24 in. per person", "note": "30 in. for oversized upholstered stools" },
+      { "label": "Pendant Mounting Height", "value": "30 – 36 in.", "note": "Above countertop to bottom of shade" }
+    ],
+    "costEstimates": [
+      { "item": "Concealed Steel Countertop Support Brackets (ea)", "low": "$45", "high": "$110" },
+      { "item": "Quartz Island Slab Fabrication & Install", "low": "$2,200", "high": "$5,000" },
+      { "item": "3 Island Pendant Fixtures + Pro Wiring", "low": "$650", "high": "$1,800" },
+      { "item": "GFCI Pop-Up Countertop Outlet Kit + Install", "low": "$280", "high": "$650" }
+    ],
+    "faqs": [
+      {
+        "question": "How big should a kitchen be to fit an island?",
+        "answer": "As a quick rule, a kitchen should be at least 12 feet wide to accommodate two 24-inch counter runs, two 36–42 inch walkways, and a narrow 24–36 inch island without feeling cramped."
+      },
+      {
+        "question": "Is a 36-inch walkway wide enough behind an island?",
+        "answer": "36 inches is acceptable strictly as a non-work traffic aisle (no sink, range, or fridge opening into it), but 42 to 48 inches is strongly recommended for active cooking zones."
+      },
+      {
+        "question": "Should I install 2 large pendants or 3 smaller pendants?",
+        "answer": "Two 14–18 inch pendants look bold on 6–7 foot islands; three 10–12 inch pendants create balanced symmetry across 8–10 foot islands."
+      },
+      {
+        "question": "How high should barstools be for a 36-inch island?",
+        "answer": "Standard counter-height stools have a 24- to 26-inch seat height, leaving comfortable leg clearance under a 36-inch countertop."
+      }
+    ],
+    "relatedRoomSlugs": ["kitchen", "dining-room"],
+    "relatedStyleSlugs": ["modern-farmhouse", "minimalist", "contemporary"]
+  },
+  {
+    "slug": "bathroom-shower-lighting-wet-rated",
+    "title": "Bathroom & Shower Lighting: Wet-Rated LEDs, GFCI & Niche Guide (2026)",
+    "metaTitle": "Shower & Wet-Rated Bathroom Lighting Guide (UL & NEC Specs 2026)",
+    "metaDescription": "Choose safe, flattering shower and bath lighting. Learn UL Wet vs Damp ratings, NEC GFCI rules, recessed trim placement, and waterproof LED niche strips.",
+    "category": "lighting",
+    "relatedProductSlug": "home-lighting-design-guide-usa",
+    "relatedProductTitle": "The Home Lighting Design Guide (USA Edition)",
+    "heroImage": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80",
+    "introduction": "Lighting inside a shower or above a freestanding tub combines strict US electrical safety standards with spa-level aesthetics. Using the wrong trim rating leads to corroded housings, tripped breakers, or failed inspections. Pairing UL Wet-Listed recessed LED fixtures, proper CRI 90+ warm-neutral bulbs, and subtle waterproof linear LED niche lighting turns an ordinary bathroom into a bright, restorative sanctuary.",
+    "tips": [
+      {
+        "heading": "Know the Difference Between UL Wet vs. Damp Ratings",
+        "body": "Inside enclosed shower stalls, steam showers, or directly over bathtubs within the splash zone, US code requires UL Wet-Location-Listed fixtures with sealed gaskets. Damp-rated fixtures belong strictly on the general bathroom ceiling outside direct spray.",
+        "proTip": "For enclosed residential steam showers, verify fixtures are specifically labeled for high-temperature steam ratings."
+      },
+      {
+        "heading": "Place 1–2 Shower Cans So Glass Doesn't Cast Shadows",
+        "body": "Standard 3-inch or 4-inch recessed cans centered inside a typical 3x5 foot shower keep water and shampoo bottles fully illuminated without glare. Avoid placing cans directly over the showerhead arm, which casts a sharp shadow onto the shower floor.",
+        "proTip": "Offset the recessed can slightly toward the back wall or soap niche (about 16–20 inches off center)."
+      },
+      {
+        "heading": "Match Shower Color Temperature to Vanity Sconces (3000K)",
+        "body": "Keep your entire bathroom at 3000K and 90+ CRI so skin tones, marble tile, and paint undertones look cohesive across vanity, ceiling, and shower glass. Avoid cool 5000K bulbs that make warm white stone appear sterile and green.",
+        "proTip": "Warm-dim LEDs (3000K down to 2200K) let you enjoy bright morning showers and candlelit evening baths."
+      },
+      {
+        "heading": "Add Low-Voltage IP67 Waterproof Niche Strip Lighting",
+        "body": "Concealed 24V IP67 waterproof LED tape inside a sloped aluminum channel under the top lip of a tiled shower niche adds dramatic hotel ambiance and doubles as a gentle nighttime light. Always house the remote LED driver in an accessible vanity or closet box.",
+        "proTip": "Coordinate the channel placement with your tile setter before waterproofing membrane and thinset go up."
+      },
+      {
+        "heading": "Put Every Bathroom Fixture on a Proper GFCI & Dimmer Zone",
+        "body": "Verify local NEC requirements regarding GFCI protection for fixtures above tubs/showers and wire vanity sconces, ceiling cans, and exhaust fan/nightlight onto separate switches. A dedicated exhaust fan timer switch eliminates shower fog and protects ceiling paint.",
+        "proTip": "Choose satin or semi-gloss moisture-resistant bathroom paint (LRV 60+) to bounce shower light cleanly."
+      }
+    ],
+    "specifications": [
+      { "label": "Shower Stall Rating", "value": "UL Wet-Location Listed", "note": "Sealed gasket trim mandatory" },
+      { "label": "Recommended Color Temp", "value": "3000K (Warm-Neutral)", "note": "90+ CRI flatters stone & skin tones" },
+      { "label": "Linear Niche LED Rating", "value": "IP67 / IP68 (24V DC)", "note": "Mount driver outside wet zone" },
+      { "label": "Can Size in Showers", "value": "3 in. or 4 in. LED", "note": "Less ceiling glare than 6 in. cans" },
+      { "label": "Target Bath Illumination", "value": "50 – 70 Foot-Candles", "note": "Combine vanity sconces + ambient cans" }
+    ],
+    "costEstimates": [
+      { "item": "UL Wet-Rated 4\" Gimbal/Wafer LED Fixture", "low": "$35", "high": "$85" },
+      { "item": "IP67 24V Shower Niche LED Kit + Driver", "low": "$90", "high": "$220" },
+      { "item": "Licensed Electrician Install (2 Shower Cans)", "low": "$350", "high": "$750" },
+      { "item": "Smart Humidity Fan Timer + ELV Dimmer", "low": "$85", "high": "$160" }
+    ],
+    "faqs": [
+      {
+        "question": "Can I put a damp-rated recessed light inside a walk-in shower?",
+        "answer": "No—fixtures located inside a shower stall or subject to direct water spray require a UL Wet-Location rating to pass US electrical inspection and prevent moisture intrusion."
+      },
+      {
+        "question": "Should shower lights be on the same switch as vanity lights?",
+        "answer": "Ideally, wire them separately. Having vanity sconces on one dimmer and shower/ambient cans on another gives much better mood flexibility and reduces morning eye strain."
+      },
+      {
+        "question": "Where should the LED transformer go for shower niche lights?",
+        "answer": "Mount the low-voltage 24V transformer/driver in a dry, accessible location—such as inside the vanity cabinet, attic access, or adjacent linen closet—never buried permanently behind tile."
+      },
+      {
+        "question": "Are 4-inch or 6-inch recessed lights better in a bathroom?",
+        "answer": "4-inch (or 3-inch) deep-baffle recessed LEDs look noticeably cleaner and more modern in compact bathrooms and produce far less glare when lying in a soaking tub."
+      }
+    ],
+    "relatedRoomSlugs": ["bathroom", "bedroom"],
+    "relatedStyleSlugs": ["minimalist", "coastal", "japandi"]
+  },
+  {
+    "slug": "recessed-light-size-4-inch-vs-6-inch",
+    "title": "Recessed Lighting Size Guide: 3-Inch vs. 4-Inch vs. 6-Inch LEDs (2026)",
+    "metaTitle": "4-Inch vs 6-Inch Recessed Lights: Which Size Is Best? (2026 Guide)",
+    "metaDescription": "Compare 3-inch, 4-inch, and 6-inch recessed LED cans and wafer lights. Learn exact beam spreads, ceiling height rules, spacing formulas, and glare tips.",
+    "category": "lighting",
+    "relatedProductSlug": "home-lighting-design-guide-usa",
+    "relatedProductTitle": "The Home Lighting Design Guide (USA Edition)",
+    "heroImage": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80",
+    "introduction": "For decades, 6-inch recessed cans dominated American ceilings simply because incandescent bulbs ran hot and needed bulky metal housings. Today's high-efficacy LEDs deliver the same 800 to 1,200 lumens from sleek 3-inch and 4-inch apertures—creating a quieter, architect-grade ceiling without distracting polka dots of glare. Choosing the right diameter comes down to ceiling height, room volume, and fixture spacing.",
+    "tips": [
+      {
+        "heading": "Default to 4-Inch Deep-Regressed LEDs for Modern Homes",
+        "body": "Four-inch recessed LEDs hit the sweet spot for 8- to 10-foot residential ceilings. They look noticeably sleeker than oversized 6-inch cans while delivering ample 750 to 1,000 lumens per fixture for living rooms, kitchens, and bedrooms.",
+        "proTip": "Choose deep-regressed baffle trims (where the LED lens sits 1+ inch up inside the ceiling) instead of flat wafer discs to eliminate blinding glare."
+      },
+      {
+        "heading": "Save 6-Inch Fixtures Only for Retrofits & Vaulted Ceilings",
+        "body": "Six-inch trims still make sense when retrofitting existing 6-inch holes during a quick upgrade, or in massive 12-foot+ vaulted great rooms and tall garage bays where high lumen output (1,200–1,800 lm) reduces total fixture count.",
+        "proTip": "Never mix 4-inch and 6-inch cans randomly on the same ceiling plane—consistent aperture sizing looks custom-designed."
+      },
+      {
+        "heading": "Use 3-Inch or 2-Inch Mini Cans for Accent & Hallways",
+        "body": "Tiny 2-inch and 3-inch recessed downlights shine in narrow hallways, shower stalls, soffits, and gallery wall washes where subtle architectural beams highlight art or stone without stealing visual focus.",
+        "proTip": "Pair 3-inch gimbal trims aimed at 30 degrees to wash fireplace stone or artwork without harsh scalloping."
+      },
+      {
+        "heading": "Apply the Ceiling-Height / 2 Spacing Rule",
+        "body": "Space recessed downlights roughly half the ceiling height apart (4 feet apart for 8-foot ceilings, 4.5 feet for 9-foot, 5 feet for 10-foot) and half that distance from walls so beam spreads overlap evenly without dark floor cones.",
+        "proTip": "Use our free Recessed Lighting Calculator at /tools to compute exact rows, columns, and lumens for your room dimensions."
+      },
+      {
+        "heading": "Prioritize 90+ CRI & Selectable 2700K–3000K Warmth",
+        "body": "Regardless of trim size, never buy builder-grade 80 CRI recessed kits for living areas. High-CRI (90+) LEDs preserve accurate wood grain, paint undertones, and skin tones—and selectable switches let you dial in 2700K or 3000K on installation day.",
+        "proTip": "Verify trims are IC-Rated and Airtight (AT) if installed inside insulated attic ceilings to prevent HVAC air leaks."
+      }
+    ],
+    "specifications": [
+      { "label": "3-Inch Downlight", "value": "500 – 750 lm", "note": "Best for accents, showers, narrow halls" },
+      { "label": "4-Inch Downlight", "value": "750 – 1,000 lm", "note": "Best overall for 8–10 ft US ceilings" },
+      { "label": "6-Inch Downlight", "value": "1,000 – 1,600 lm", "note": "Best for 12+ ft ceilings or hole retrofits" },
+      { "label": "Spacing Formula", "value": "Ceiling Height ÷ 2", "note": "4 ft (8' ceil), 4.5 ft (9'), 5 ft (10')" },
+      { "label": "Required Quality Ratings", "value": "90+ CRI / IC-AT Rated", "note": "Safe for insulation contact & airtight" }
+    ],
+    "costEstimates": [
+      { "item": "4\" Deep-Regressed LED Trim Kit (90+ CRI)", "low": "$22", "high": "$55" },
+      { "item": "Architectural 3\" Gimbal Accent Fixture", "low": "$40", "high": "$120" },
+      { "item": "6-Light Recessed Retrofit (Electrician Labor)", "low": "$850", "high": "$1,750" },
+      { "item": "Smart ELV Dimmer Switch (Lutron Caseta)", "low": "$60", "high": "$95" }
+    ],
+    "faqs": [
+      {
+        "question": "Are 4-inch recessed lights replacing 6-inch in modern renovations?",
+        "answer": "Yes. Custom builders and lighting designers overwhelmingly choose 4-inch (and 3-inch) deep-regressed LEDs because modern LEDs deliver plenty of brightness without oversized plastic trim glare."
+      },
+      {
+        "question": "Do flat canless wafer lights cause more glare than baffled cans?",
+        "answer": "Yes. Because flat wafer lenses sit flush with the drywall ceiling, they spill light sideways into your eyes across the room. Deep-regressed baffle trims hide the lens slightly up in the ceiling for softer visual comfort."
+      },
+      {
+        "question": "How far should recessed lights be from the wall?",
+        "answer": "Place perimeter cans roughly 2 to 2.5 feet from blank walls—or directly above the front edge of kitchen countertops (24–26 inches from the wall)—so light washes counters cleanly without shadows."
+      },
+      {
+        "question": "Can I convert old 6-inch cans to look like smaller lights?",
+        "answer": "If drywall is staying intact, you can install 6-inch deep-baffle matte-white retrofit LEDs so the trim disappears into the ceiling; reducing hole size to 4 inches requires drywall patching and repainting."
+      }
+    ],
+    "relatedRoomSlugs": ["living-room", "kitchen", "bedroom"],
+    "relatedStyleSlugs": ["minimalist", "contemporary", "mid-century-modern"]
   }
 ];

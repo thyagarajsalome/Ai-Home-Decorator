@@ -7,7 +7,7 @@ interface USHomeCalculatorsProps {
   cityName?: string;
   stateCode?: string;
   costMultiplier?: number;
-  defaultTab?: "lighting" | "painting";
+  defaultTab?: "lighting" | "painting" | "flooring" | "rug";
 }
 
 type RoomLightingPreset = {
@@ -75,13 +75,32 @@ const PAINT_TIERS = [
   { id: "pro", label: "Pro-Grade ($75/gal — e.g. SW Emerald / BM Aura)", pricePerGal: 75 },
 ];
 
+const FLOORING_TIERS = [
+  { id: "lvp-budget", label: "LVP Vinyl Plank ($3.00/sq ft mat. · ~$3.00 install)", matPerSqFt: 3.0, installPerSqFt: 3.0 },
+  { id: "lvp-mid", label: "Thick Rigid-Core LVP / Porcelain Tile ($5.00/sq ft · ~$4.50 install)", matPerSqFt: 5.0, installPerSqFt: 4.5 },
+  { id: "hardwood", label: "Engineered / Solid White Oak Hardwood ($8.00/sq ft · ~$5.50 install)", matPerSqFt: 8.0, installPerSqFt: 5.5 },
+];
+
 export default function USHomeCalculators({
   cityName,
   stateCode,
   costMultiplier = 1.0,
   defaultTab = "lighting",
 }: USHomeCalculatorsProps) {
-  const [activeTab, setActiveTab] = useState<"lighting" | "painting">(defaultTab);
+  const [activeTab, setActiveTab] = useState<"lighting" | "painting" | "flooring" | "rug">(defaultTab);
+
+  // Flooring Calculator State
+  const [floorLength, setFloorLength] = useState<number>(16);
+  const [floorWidth, setFloorWidth] = useState<number>(14);
+  const [wastePct, setWastePct] = useState<number>(10);
+  const [sqFtPerBox, setSqFtPerBox] = useState<number>(20);
+  const [floorTierId, setFloorTierId] = useState<string>("lvp-mid");
+
+  // Rug Size Calculator State
+  const [rugRoomType, setRugRoomType] = useState<"living" | "bedroom" | "dining">("living");
+  const [rugRoomLength, setRugRoomLength] = useState<number>(16);
+  const [rugRoomWidth, setRugRoomWidth] = useState<number>(12);
+  const [bedOrTable, setBedOrTable] = useState<string>("queen");
 
   // Lighting Calculator State
   const [roomType, setRoomType] = useState<string>("kitchen");
@@ -179,6 +198,57 @@ export default function USHomeCalculators({
     };
   }, [paintLength, paintWidth, paintHeight, doors, windows, coats, includeCeiling, paintTierId, costMultiplier]);
 
+  const flooringResult = useMemo(() => {
+    const L = Math.max(2, Math.min(100, Number(floorLength) || 12));
+    const W = Math.max(2, Math.min(100, Number(floorWidth) || 10));
+    const boxSize = Math.max(5, Math.min(60, Number(sqFtPerBox) || 20));
+    const netSqFt = L * W;
+    const totalSqFtWithWaste = Math.ceil(netSqFt * (1 + wastePct / 100));
+    const boxesNeeded = Math.ceil(totalSqFtWithWaste / boxSize);
+    const orderedSqFt = boxesNeeded * boxSize;
+    const tier = FLOORING_TIERS.find((t) => t.id === floorTierId) || FLOORING_TIERS[1];
+    const materialCost = Math.round(orderedSqFt * tier.matPerSqFt);
+    const proInstallLow = Math.round((materialCost + netSqFt * tier.installPerSqFt * 0.85 * costMultiplier) / 25) * 25;
+    const proInstallHigh = Math.round((materialCost + netSqFt * tier.installPerSqFt * 1.25 * costMultiplier) / 25) * 25;
+    return { netSqFt, totalSqFtWithWaste, boxesNeeded, orderedSqFt, materialCost, proInstallLow, proInstallHigh };
+  }, [floorLength, floorWidth, wastePct, sqFtPerBox, floorTierId, costMultiplier]);
+
+  const rugResult = useMemo(() => {
+    const L = Math.max(6, Math.min(40, Number(rugRoomLength) || 14));
+    const W = Math.max(6, Math.min(40, Number(rugRoomWidth) || 12));
+    const maxRugL = Math.max(5, L - 3); // 18 in. bare floor border per side
+    const maxRugW = Math.max(4, W - 3);
+
+    let size = "8' × 10'";
+    let placementRule = "Place at least the front legs of sofas and accent chairs on the rug with ~18 inches of bare floor around walls.";
+    let minDimNote = `Room leaves up to ${maxRugW}' × ${maxRugL}' with an 18" border.`;
+
+    if (rugRoomType === "living") {
+      if (maxRugL >= 12 && maxRugW >= 9) size = "9' × 12'";
+      else if (maxRugL >= 10 && maxRugW >= 8) size = "8' × 10'";
+      else if (maxRugL >= 8 && maxRugW >= 5) size = "5' × 8'";
+      else size = "4' × 6'";
+    } else if (rugRoomType === "bedroom") {
+      if (bedOrTable === "king") {
+        size = maxRugL >= 11 && maxRugW >= 9 ? "9' × 12'" : "8' × 10'";
+        placementRule = "Slide rug horizontally beneath the lower two-thirds of a King bed (76\"×80\") so 24–30 in. extends past each side.";
+      } else {
+        size = maxRugL >= 10 && maxRugW >= 8 ? "8' × 10'" : "6' × 9'";
+        placementRule = "Position horizontally under the lower two-thirds of a Queen bed (60\"×80\") leaving nightstands on bare floor.";
+      }
+    } else {
+      if (bedOrTable === "6-8-seats") {
+        size = "9' × 12'";
+        placementRule = "Add 24–30 in. beyond every edge of a 6–8 seat table so chair legs stay on the rug when pulled back.";
+      } else {
+        size = maxRugL >= 10 && maxRugW >= 8 ? "8' × 10'" : "6' × 9'";
+        placementRule = "Add at least 24 in. past all four sides of a 4–6 seat dining table for snag-free chair movement.";
+      }
+    }
+
+    return { size, placementRule, minDimNote };
+  }, [rugRoomType, rugRoomLength, rugRoomWidth, bedOrTable]);
+
   const locationSuffix = cityName && stateCode ? `${cityName}, ${stateCode.toUpperCase()}` : "US National Average";
 
   return (
@@ -190,7 +260,7 @@ export default function USHomeCalculators({
             <span>Interactive USA Remodel Calculators</span>
           </span>
           <h2 className="text-xl sm:text-2xl font-black text-[#4A2508] font-heading">
-            Plan Your Room Lumens, Recessed Cans &amp; Paint Budget
+            Plan Lumens, Paint Gallons, Flooring &amp; Rug Sizes
           </h2>
           <p className="text-xs sm:text-sm text-[#7A5C3A] mt-1">
             Imperial measurements (ft / sq ft / gal) calibrated to{" "}
@@ -199,28 +269,50 @@ export default function USHomeCalculators({
         </div>
 
         {/* Tab Switcher */}
-        <div className="inline-flex rounded-2xl bg-[#FFFBF7] p-1.5 border border-[#F1E4D5] self-start">
+        <div className="flex flex-wrap rounded-2xl bg-[#FFFBF7] p-1.5 border border-[#F1E4D5] gap-1 self-start">
           <button
             type="button"
             onClick={() => setActiveTab("lighting")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+            className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "lighting"
                 ? "bg-[#E87A1E] text-white shadow-sm"
                 : "text-[#5C3314] hover:text-[#E87A1E]"
             }`}
           >
-            💡 Lighting &amp; Can Spacing
+            💡 Lighting
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("painting")}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+            className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === "painting"
                 ? "bg-[#E87A1E] text-white shadow-sm"
                 : "text-[#5C3314] hover:text-[#E87A1E]"
             }`}
           >
-            🎨 Paint Gallons &amp; Cost
+            🎨 Paint
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("flooring")}
+            className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+              activeTab === "flooring"
+                ? "bg-[#E87A1E] text-white shadow-sm"
+                : "text-[#5C3314] hover:text-[#E87A1E]"
+            }`}
+          >
+            🪵 Flooring &amp; Tile
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("rug")}
+            className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+              activeTab === "rug"
+                ? "bg-[#E87A1E] text-white shadow-sm"
+                : "text-[#5C3314] hover:text-[#E87A1E]"
+            }`}
+          >
+            📐 Rug Size
           </button>
         </div>
       </div>
@@ -530,6 +622,204 @@ export default function USHomeCalculators({
                   Full Painting PDF Guide →
                 </Link>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ============================================================ */}
+      {/* TAB 3: FLOORING & TILE SQ FT + WASTE CALCULATOR              */}
+      {/* ============================================================ */}
+      {activeTab === "flooring" && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-[#4A2508] mb-1">Length (ft)</label>
+                <input
+                  type="number"
+                  min={2}
+                  max={100}
+                  value={floorLength}
+                  onChange={(e) => setFloorLength(Number(e.target.value))}
+                  className="w-full rounded-xl border border-[#E5D5C3] bg-[#FFFBF7] px-3 py-2 text-sm font-semibold text-[#4A2508] focus:border-[#E87A1E] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#4A2508] mb-1">Width (ft)</label>
+                <input
+                  type="number"
+                  min={2}
+                  max={100}
+                  value={floorWidth}
+                  onChange={(e) => setFloorWidth(Number(e.target.value))}
+                  className="w-full rounded-xl border border-[#E5D5C3] bg-[#FFFBF7] px-3 py-2 text-sm font-semibold text-[#4A2508] focus:border-[#E87A1E] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-[#4A2508] mb-1">Waste Factor</label>
+                <select
+                  value={wastePct}
+                  onChange={(e) => setWastePct(Number(e.target.value))}
+                  className="w-full rounded-xl border border-[#E5D5C3] bg-[#FFFBF7] px-3 py-2 text-sm font-semibold text-[#4A2508] focus:border-[#E87A1E] focus:outline-none"
+                >
+                  <option value={10}>10% (Straight Lay)</option>
+                  <option value={15}>15% (Diagonal / Herringbone)</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#4A2508] mb-1">Sq Ft / Box</label>
+                <input
+                  type="number"
+                  min={5}
+                  max={60}
+                  value={sqFtPerBox}
+                  onChange={(e) => setSqFtPerBox(Number(e.target.value))}
+                  className="w-full rounded-xl border border-[#E5D5C3] bg-[#FFFBF7] px-3 py-2 text-sm font-semibold text-[#4A2508] focus:border-[#E87A1E] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#4A2508] mb-1.5">Flooring Material Tier</label>
+              <select
+                value={floorTierId}
+                onChange={(e) => setFloorTierId(e.target.value)}
+                className="w-full rounded-xl border border-[#E5D5C3] bg-[#FFFBF7] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#4A2508] focus:border-[#E87A1E] focus:outline-none"
+              >
+                {FLOORING_TIERS.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 rounded-2xl bg-[#FFFBF7] border border-[#F0E8D8] p-5 sm:p-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+              <div className="rounded-xl bg-white p-3.5 border border-[#F0E8D8]">
+                <div className="text-[11px] font-semibold text-[#7A5C3A]">Net Floor Area</div>
+                <div className="text-lg sm:text-xl font-black text-[#4A2508] mt-0.5">{flooringResult.netSqFt} sq ft</div>
+                <div className="text-[10px] text-[#7A5C3A]">+{wastePct}% = {flooringResult.totalSqFtWithWaste} sq ft</div>
+              </div>
+              <div className="rounded-xl bg-white p-3.5 border border-[#F0E8D8]">
+                <div className="text-[11px] font-semibold text-[#7A5C3A]">Boxes to Order</div>
+                <div className="text-lg sm:text-xl font-black text-[#E87A1E] mt-0.5">{flooringResult.boxesNeeded} Boxes</div>
+                <div className="text-[10px] text-[#7A5C3A]">{flooringResult.orderedSqFt} sq ft total</div>
+              </div>
+              <div className="rounded-xl bg-white p-3.5 border border-[#F0E8D8]">
+                <div className="text-[11px] font-semibold text-[#7A5C3A]">Materials (DIY)</div>
+                <div className="text-lg sm:text-xl font-black text-[#4A2508] mt-0.5">${flooringResult.materialCost.toLocaleString()}</div>
+                <div className="text-[10px] text-[#7A5C3A]">Excl. underlayment/trim</div>
+              </div>
+              <div className="rounded-xl bg-white p-3.5 border border-[#F0E8D8]">
+                <div className="text-[11px] font-semibold text-[#7A5C3A]">Pro Installed Est.</div>
+                <div className="text-base sm:text-lg font-black text-[#4A2508] mt-0.5">
+                  ${flooringResult.proInstallLow.toLocaleString()}–${flooringResult.proInstallHigh.toLocaleString()}
+                </div>
+                <div className="text-[10px] text-[#7A5C3A]">{locationSuffix}</div>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#F0E8D8] text-xs">
+              <span className="text-[#5C3314]"><strong>Pro Tip:</strong> Order 1 extra unopened box for future plank repairs from the same dye lot.</span>
+              <Link href="/tips/lvp-vs-hardwood-flooring-guide" className="font-bold text-[#E87A1E] hover:underline">
+                LVP vs. Hardwood Guide →
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ============================================================ */}
+      {/* TAB 4: RUG SIZE & CLEARANCE CALCULATOR                       */}
+      {/* ============================================================ */}
+      {activeTab === "rug" && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <div>
+              <label className="block text-xs font-bold text-[#4A2508] mb-1.5">Room Type</label>
+              <select
+                value={rugRoomType}
+                onChange={(e) => setRugRoomType(e.target.value as "living" | "bedroom" | "dining")}
+                className="w-full rounded-xl border border-[#E5D5C3] bg-[#FFFBF7] px-3.5 py-2.5 text-sm font-medium text-[#4A2508] focus:border-[#E87A1E] focus:outline-none"
+              >
+                <option value="living">Living Room / Family Room</option>
+                <option value="bedroom">Bedroom</option>
+                <option value="dining">Dining Room</option>
+              </select>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-[#4A2508] mb-1">Room Length (ft)</label>
+                <input
+                  type="number"
+                  min={6}
+                  max={40}
+                  value={rugRoomLength}
+                  onChange={(e) => setRugRoomLength(Number(e.target.value))}
+                  className="w-full rounded-xl border border-[#E5D5C3] bg-[#FFFBF7] px-3 py-2 text-sm font-semibold text-[#4A2508] focus:border-[#E87A1E] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#4A2508] mb-1">Room Width (ft)</label>
+                <input
+                  type="number"
+                  min={6}
+                  max={40}
+                  value={rugRoomWidth}
+                  onChange={(e) => setRugRoomWidth(Number(e.target.value))}
+                  className="w-full rounded-xl border border-[#E5D5C3] bg-[#FFFBF7] px-3 py-2 text-sm font-semibold text-[#4A2508] focus:border-[#E87A1E] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {rugRoomType === "bedroom" && (
+              <div>
+                <label className="block text-xs font-bold text-[#4A2508] mb-1.5">Bed Size</label>
+                <select
+                  value={bedOrTable}
+                  onChange={(e) => setBedOrTable(e.target.value)}
+                  className="w-full rounded-xl border border-[#E5D5C3] bg-[#FFFBF7] px-3.5 py-2.5 text-sm font-medium text-[#4A2508] focus:border-[#E87A1E] focus:outline-none"
+                >
+                  <option value="queen">Queen Bed (60&quot; × 80&quot;)</option>
+                  <option value="king">King Bed (76&quot; × 80&quot;)</option>
+                </select>
+              </div>
+            )}
+
+            {rugRoomType === "dining" && (
+              <div>
+                <label className="block text-xs font-bold text-[#4A2508] mb-1.5">Dining Table Size</label>
+                <select
+                  value={bedOrTable}
+                  onChange={(e) => setBedOrTable(e.target.value)}
+                  className="w-full rounded-xl border border-[#E5D5C3] bg-[#FFFBF7] px-3.5 py-2.5 text-sm font-medium text-[#4A2508] focus:border-[#E87A1E] focus:outline-none"
+                >
+                  <option value="4-6-seats">4–6 Seat Table (~60&quot;–72&quot;)</option>
+                  <option value="6-8-seats">6–8 Seat Table (~84&quot;–96&quot;)</option>
+                </select>
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-7 rounded-2xl bg-[#FFFBF7] border border-[#F0E8D8] p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-[#7A5C3A]">Recommended Standard US Rug Size</div>
+                <div className="text-4xl font-black text-[#E87A1E] mt-1">{rugResult.size}</div>
+                <div className="text-xs text-[#7A5C3A] mt-1">{rugResult.minDimNote}</div>
+              </div>
+              <Link href="/ideas" className="btn-brand-secondary px-4 py-2 text-xs font-bold self-start">
+                Browse Room Layouts →
+              </Link>
+            </div>
+            <div className="rounded-xl bg-amber-50/80 border border-amber-200 p-4 text-xs text-amber-950 leading-relaxed">
+              <strong>Designer Placement Rule:</strong> {rugResult.placementRule}
             </div>
           </div>
         </div>

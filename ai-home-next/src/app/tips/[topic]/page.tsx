@@ -62,7 +62,7 @@ export default async function TipArticlePage({
   const tip = ALL_TIPS.find((t) => t.slug === topicSlug);
   if (!tip) notFound();
 
-  const contentModifiedISO = "2026-11-26";
+  const contentModifiedISO = "2026-12-22";
   const absoluteHeroImage = tip.heroImage.startsWith("http")
     ? tip.heroImage
     : `https://aihomedecorator.com${tip.heroImage}`;

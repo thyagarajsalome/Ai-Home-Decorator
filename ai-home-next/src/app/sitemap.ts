@@ -8,7 +8,7 @@ import { ALL_TIPS } from "@/lib/tipsData";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://aihomedecorator.com";
   const siteLastModified = new Date("2026-12-22T00:00:00Z");
-  const tipsLastModified = new Date("2026-11-26T00:00:00Z");
+  const tipsLastModified = new Date("2026-12-22T00:00:00Z");
   const citiesLastModified = new Date("2026-11-26T00:00:00Z");
   const guidesLastModified = new Date("2026-11-18T00:00:00Z");
   const storeLastModified = new Date("2026-11-27T00:00:00Z");
@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/tools`,
-      lastModified: citiesLastModified,
+      lastModified: siteLastModified,
       changeFrequency: "monthly",
       priority: 0.9,
     },

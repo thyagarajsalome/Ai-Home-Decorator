@@ -103,10 +103,14 @@ export default async function ProgrammaticSEODesignPage({
 
   if (!styleObj) return notFound();
 
-  // Related styles in same category
-  const siblingStyles = catObj.choices
+  // Related styles in same category (circular rotation to prevent internal link starvation)
+  const styleIdx = Math.max(0, catObj.choices.findIndex((c) => c.name === styleObj.name));
+  const otherChoices = catObj.choices.filter((c) => c.name !== styleObj.name);
+  const siblingStyles = Array.from({ length: Math.min(6, otherChoices.length) }, (_, i) => {
+    const c = catObj.choices[(styleIdx + i + 1) % catObj.choices.length];
+    return c;
+  })
     .filter((c) => c.name !== styleObj.name)
-    .slice(0, 6)
     .map((c) => ({
       name: c.name,
       slug: c.name
@@ -120,8 +124,57 @@ export default async function ProgrammaticSEODesignPage({
     ? styleObj.thumbnail.replace(/w=\d+/, "w=1200")
     : "/brand/promo-empty-to-extraordinary.jpg";
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://aihomedecorator.com" },
+      { "@type": "ListItem", position: 2, name: "Room Ideas", item: "https://aihomedecorator.com/ideas" },
+      { "@type": "ListItem", position: 3, name: `${styleObj.name} ${catObj.name}`, item: `https://aihomedecorator.com/design/${category}/${style}` },
+    ],
+  };
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `What defines the ${styleObj.name} design aesthetic?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `The ${styleObj.name} aesthetic focuses on ${styleObj.promptSuffix || "harmonious textures, balanced lighting, and purposeful layout"}.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `What lighting temperature works best for ${styleObj.name} ${catObj.name.toLowerCase()}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Most residential ${styleObj.name.toLowerCase()} spaces perform best with 2700K to 3000K high-CRI (90+) dimmable LEDs.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `How can I budget paint and lighting for a ${styleObj.name} remodel?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Measure your room's square footage and ceiling height to estimate paint gallons and recessed fixture spacing using the free US calculators at aihomedecorator.com/tools.`,
+        },
+      },
+    ],
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-[#FFFBF7] text-[#382A22]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 w-full flex-grow">
         
         {/* Breadcrumb Navigation */}

@@ -3,16 +3,16 @@ import Link from "next/link";
 import USHomeCalculators from "@/components/USHomeCalculators";
 
 export const metadata: Metadata = {
-  title: "Free US Home Lighting & Paint Calculators | AI Home Decorator",
+  title: "Free US Home Calculators: Lighting, Paint, Flooring & Rug Size | AI Home Decorator",
   description:
-    "Calculate exact room lumens, recessed LED can spacing, and interior paint gallons & US project costs in seconds. Built for American homeowners with imperial measurements.",
+    "Free interactive calculators for American homeowners: recessed LED spacing & lumens, paint gallons & labor cost, flooring/tile sq ft with waste, and standard US rug sizing.",
   alternates: {
     canonical: "https://aihomedecorator.com/tools",
   },
   openGraph: {
-    title: "Free US Home Lighting & Paint Calculators | AI Home Decorator",
+    title: "Free US Home Remodel Calculators | AI Home Decorator",
     description:
-      "Calculate exact room lumens, recessed LED can spacing, and interior paint gallons & project budgets for US homes.",
+      "Calculate room lumens, recessed can spacing, paint gallons, flooring boxes with waste, and standard rug sizes in seconds.",
     url: "https://aihomedecorator.com/tools",
     siteName: "AI Home Decorator",
     images: [
@@ -85,10 +85,10 @@ export default function ToolsPage() {
             <span>Free Homeowner Planning Tools</span>
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#4A2508] font-heading tracking-tight">
-            US Home Lighting &amp; Paint Calculators
+            US Home Remodel &amp; Sizing Calculators
           </h1>
           <p className="mt-4 text-sm sm:text-base text-[#7A5C3A] leading-relaxed">
-            Skip guesswork at Home Depot or Lowe&apos;s. Size your recessed LED grid, target foot-candles, paint gallons, and realistic US contractor budgets before starting your project.
+            Skip guesswork at Home Depot or Lowe&apos;s. Size your recessed LED grid, paint gallons, flooring boxes with waste factor, and standard US rug dimensions before buying.
           </p>
         </header>
 
